@@ -1,11 +1,8 @@
 <sly data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html"
      data-sly-call="${clientlib.all @ categories='smartbank.loginComponent'}"/>
 <section class="sb-auth sb-auth--dashboard" data-sb-dashboard data-endpoint="${resource.path}.auth.json">
-    <a class="sb-auth__back" href="/content/smartbank/us/en/home.html">Back to home</a>
     <div class="sb-auth__heading">
-        <p class="sb-auth__eyebrow">MY SMARTBANK</p>
         <h1>Your customer dashboard</h1>
-        <p class="sb-auth__lead">Your profile, in one place.</p>
     </div>
     <p class="sb-auth__message" data-sb-message role="status" aria-live="polite" tabindex="-1">Loading your dashboard...</p>
     <a class="cmp-button" data-sb-sign-in
