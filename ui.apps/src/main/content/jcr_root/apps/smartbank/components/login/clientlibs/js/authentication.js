@@ -1,6 +1,29 @@
 (function () {
     "use strict";
 
+    var LOGIN_FLAG = "LoggedIn";
+
+    // Only a non-sensitive UI hint; the server session remains the source of truth.
+    function setLoggedIn(value) {
+        try {
+            if (value) {
+                window.localStorage.setItem(LOGIN_FLAG, "true");
+            } else {
+                window.localStorage.setItem(LOGIN_FLAG, "false");
+            }
+        } catch (error) {
+            // Storage may be unavailable (private mode); ignore.
+        }
+    }
+
+    function isLoggedIn() {
+        try {
+            return window.localStorage.getItem(LOGIN_FLAG) === "true";
+        } catch (error) {
+            return true;
+        }
+    }
+
     async function send(endpoint, fields) {
         var options = { credentials: "same-origin", cache: "no-store" };
         if (fields) {
@@ -66,6 +89,7 @@
                         password: form.elements.password.value
                     });
                     form.elements.password.value = "";
+                    setLoggedIn(true);
                     window.location.assign(target);
                 } catch (error) {
                     form.elements.password.value = "";
@@ -98,6 +122,11 @@
             }
             async function refresh() {
                 clear();
+                if (!isLoggedIn()) {
+                    message.textContent = "Please log in to view your dashboard.";
+                    login.hidden = false;
+                    return;
+                }
                 dashboard.setAttribute("aria-busy", "true");
                 login.hidden = true;
                 message.textContent = "Loading your dashboard...";
@@ -108,6 +137,9 @@
                     panel.hidden = false;
                     message.textContent = "";
                 } catch (error) {
+                    if (!(error instanceof TypeError)) {
+                        setLoggedIn(false);
+                    }
                     message.textContent = error instanceof TypeError
                         ? "Unable to load your dashboard. Please reload and try again." : error.message;
                     login.hidden = false;
@@ -122,6 +154,7 @@
                     var target = destination(login.getAttribute("href"));
                     await send(dashboard.dataset.endpoint, { action: "logout" });
                     clear();
+                    setLoggedIn(false);
                     window.location.assign(target);
                 } catch (error) {
                     message.textContent = error instanceof TypeError
