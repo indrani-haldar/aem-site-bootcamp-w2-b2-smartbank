@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          jcr:primaryType="cq:Component"
+          jcr:title="Customer Dashboard"
+          jcr:description="Displays the locally authenticated customer's profile."
+          componentGroup="SmartBank - Content"/>

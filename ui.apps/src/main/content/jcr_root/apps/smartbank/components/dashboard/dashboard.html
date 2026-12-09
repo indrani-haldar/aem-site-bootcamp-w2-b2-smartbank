@@ -1,0 +1,48 @@
+<sly data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html"
+     data-sly-call="${clientlib.all @ categories='smartbank.loginComponent'}"/>
+<section class="sb-auth sb-auth--dashboard" data-sb-dashboard data-endpoint="${resource.path}.auth.json">
+    <a class="sb-auth__back" href="/content/smartbank/us/en/home.html">Back to home</a>
+    <div class="sb-auth__heading">
+        <p class="sb-auth__eyebrow">MY SMARTBANK</p>
+        <h1>Your customer dashboard</h1>
+        <p class="sb-auth__lead">Your profile, in one place.</p>
+    </div>
+    <p class="sb-auth__message" data-sb-message role="status" aria-live="polite" tabindex="-1">Loading your dashboard...</p>
+    <a class="cmp-button" data-sb-sign-in
+       href="${properties.loginPath || '/content/smartbank/us/en/login.html'}" hidden>Go to login</a>
+    <div class="sb-auth__dashboard-layout" data-sb-customer hidden>
+        <div class="sb-auth__card">
+            <div class="sb-auth__card-heading">
+                <span class="sb-auth__avatar" aria-hidden="true">SB</span>
+                <div>
+                    <h2>Customer profile</h2>
+                    <p class="sb-auth__muted">Your signed-in account details</p>
+                </div>
+            </div>
+            <dl class="sb-auth__profile">
+                <div>
+                    <dt>Full name</dt>
+                    <dd data-sb-name></dd>
+                </div>
+                <div>
+                    <dt>Email address</dt>
+                    <dd data-sb-email></dd>
+                </div>
+            </dl>
+            <div class="sb-auth__card-footer">
+                <p class="sb-auth__muted">Finished for now? Log out of your account.</p>
+                <button class="cmp-button" type="button">Log out</button>
+            </div>
+        </div>
+        <aside class="sb-auth__card sb-auth__actions">
+            <h2>How can we help?</h2>
+            <p class="sb-auth__muted">Take your next step with SmartBank.</p>
+            <ul>
+                <li><a href="/content/smartbank/us/en/product.html">Explore our products <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="/content/smartbank/us/en/emi-calculator.html">Plan your loan <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="/content/smartbank/us/en/contact.html">Get in touch <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+        </aside>
+    </div>
+    <noscript>JavaScript must be enabled to view your dashboard.</noscript>
+</section>

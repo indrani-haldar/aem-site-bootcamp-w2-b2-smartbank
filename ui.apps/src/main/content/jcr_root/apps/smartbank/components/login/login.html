@@ -1,20 +1,71 @@
-<html>
-<body>
-	 <form class="user" method="POST" action="/content/smartstay/login/_jcr_content.userauthenticationservice.txt">
-     <div class="container">
-   		<center><h1>Login</h1></center>
-   		<hr>
-  		<label for="email"><b>Email Address</b></label>  
-	    <input type="email" placeholder="Enter Email" name="email" required> 
-  
-    	<label for="psw"><b>Password</b></label>  
-    	<input type="password" placeholder="Enter Password" name="psw" required>  
-    
-
-   		 <button type="submit" class="registerbtn">Login</button>
-   
- 	</div>
-  </form>
- 
-</body>  
-</html>
+<sly
+  data-sly-use.clientlib="core/wcm/components/commons/v1/templates/clientlib.html"
+  data-sly-call="${clientlib.all @ categories='smartbank.loginComponent'}"
+/>
+<section class="sb-auth sb-auth--login">
+  <a class="sb-auth__back" href="/content/smartbank/us/en/home.html"
+    >Back to home</a
+  >
+  <div class="sb-auth__login-layout">
+    <div class="sb-auth__intro">
+      <p class="sb-auth__eyebrow">MY SMARTBANK</p>
+      <h1>Welcome back.</h1>
+      <p class="sb-auth__lead">
+        A simpler way to stay connected to your SmartBank profile.
+      </p>
+      <ul class="sb-auth__benefits">
+        <li>View your customer details in one place.</li>
+        <li>Explore accounts, cards and loans.</li>
+        <li>Find help whenever you need it.</li>
+      </ul>
+    </div>
+    <div class="sb-auth__card">
+      <h2>Log in to your account</h2>
+      <form
+        method="post"
+        action="${resource.path}.auth.json"
+        data-sb-login
+        data-dashboard="${properties.dashboardPath || '/content/smartbank/us/en/dashboard.html'}"
+      >
+        <input type="hidden" name="action" value="login" />
+        <label class="sb-auth__field">
+          <span>Username</span>
+          <input
+            type="text"
+            name="username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="254"
+            placeholder="Enter your username"
+            required
+          />
+        </label>
+        <label class="sb-auth__field">
+          <span>Password</span>
+          <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            maxlength="1024"
+            placeholder="Enter your password"
+            required
+          />
+        </label>
+        <p
+          class="sb-auth__message"
+          data-sb-message
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+        ></p>
+        <button class="cmp-button sb-auth__submit" type="submit">Log in</button>
+      </form>
+      <p class="sb-auth__help">
+        Need help?
+        <a href="/content/smartbank/us/en/contact.html">Contact us</a>
+      </p>
+      <noscript>JavaScript must be enabled to log in.</noscript>
+    </div>
+  </div>
+</section>
