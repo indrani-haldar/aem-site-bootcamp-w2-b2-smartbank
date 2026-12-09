@@ -3,6 +3,6 @@
           jcr:primaryType="cq:Template">
     <jcr:content jcr:primaryType="cq:PageContent"
                  jcr:title="Customer Account"
-                 jcr:description="Customer login and dashboard using the shared SmartBank site header and footer."
+                 jcr:description="Customer login using the shared SmartBank site header and footer."
                  status="enabled"/>
 </jcr:root>

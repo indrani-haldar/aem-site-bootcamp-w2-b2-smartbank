@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
 
 @Component(service = Servlet.class)
 @SlingServletResourceTypes(
-        resourceTypes = {"smartbank/components/login", "smartbank/components/dashboard"},
+        resourceTypes = {"smartbank/components/login"},
         selectors = "auth", extensions = "json", methods = {"GET", "POST"})
 public class AuthenticationServlet extends SlingAllMethodsServlet {
     private static final long serialVersionUID = 1L;
@@ -49,7 +49,7 @@ public class AuthenticationServlet extends SlingAllMethodsServlet {
                 session.invalidate();
             }
         }
-        error(response, 401, "Please log in to view your dashboard.");
+        error(response, 401, "Please log in.");
     }
 
     @Override

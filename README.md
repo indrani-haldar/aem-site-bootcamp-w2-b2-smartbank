@@ -50,7 +50,7 @@ The build process also generates documentation in the form of README.md files in
 
 The flow is HTL form -> JavaScript -> resource-type Sling servlet -> OSGi
 `AuthenticationService` -> `https://dummyjson.com/auth/login` -> local
-`HttpSession` -> dashboard. DummyJSON is a public test service, not a banking
+`HttpSession` -> logged-in state. DummyJSON is a public test service, not a banking
 identity provider. Use only its public dummy accounts, never real credentials.
 The form accepts a **username**, not an email address.
 
@@ -62,40 +62,34 @@ mvn -pl ui.apps,ui.content install -PautoInstallPackage
 ```
 
 Open <http://localhost:4502/content/smartbank/us/en/login.html?wcmmode=disabled>.
-The dashboard is at
-<http://localhost:4502/content/smartbank/us/en/dashboard.html?wcmmode=disabled>.
 On author, sign into AEM first; customer login is separate from AEM author login.
 Sample pages use the dedicated `customer-account` template, with one shared site
 header/footer and no duplicate page-title component. It reuses the homepage's
 authored experience fragments at
 `/content/experience-fragments/smartbank/us/sb_header/master` and
 `/content/experience-fragments/smartbank/us/sb_footer/master`; those authored
-fragments must be present in the target environment. The login and dashboard
-reuse the existing Inter typography, neutral surfaces, charcoal buttons and
-CSS design tokens. Their layouts stack on mobile with readable inputs and
-44-pixel-minimum controls. Both pages are hidden from automatic primary
+fragments must be present in the target environment. The login page
+reuses the existing Inter typography, neutral surfaces, charcoal buttons and
+CSS design tokens. The layout stacks on mobile with readable inputs and
+44-pixel-minimum controls. The page is hidden from automatic primary
 navigation; use the header's Login action rather than adding authentication
 utility pages to the product navigation.
 Content installation uses merge mode and does not overwrite existing authored
-pages. If those page names already exist, add the Login/Customer Dashboard
-components to those pages' editable containers instead, or explicitly select
+pages. If those page names already exist, add the Login component to those
+pages' editable containers instead, or explicitly select
 `/conf/smartbank/settings/wcm/templates/customer-account` as their `cq:template`
 when migrating the earlier demo pages. Do not change the general-purpose
-page-content template: other authored pages may depend on it. Allow these
-components in the template policy if adding them through the editor.
+page-content template: other authored pages may depend on it. Allow this
+component in the template policy if adding it through the editor.
 
-Login's dialog selects the dashboard page; Dashboard's dialog selects the login
-page. Defaults use the sample pages above. Redirects accept only same-origin
-pages under `/content/smartbank/`. The component-local clientlib supplies scoped
-CSS and JavaScript; no frontend rebuild is needed.
+The component-local clientlib supplies scoped CSS and JavaScript; no frontend
+rebuild is needed.
 
-The servlet is registered for `smartbank/components/login` and
-`smartbank/components/dashboard`, with selector `auth` and extension `json`.
-For example:
+The servlet is registered for `smartbank/components/login`, with selector `auth`
+and extension `json`. For example:
 
 ```text
 /content/smartbank/us/en/login/jcr:content/root/container/container/login.auth.json
-/content/smartbank/us/en/dashboard/jcr:content/root/container/container/dashboard.auth.json
 ```
 
 | Method | Input | Result |
@@ -114,10 +108,8 @@ and oversized responses, and does not forward upstream cookies to the browser.
 
 Successful login replaces the previous local session. Only verified customer
 ID/name/email are retained, not passwords or API tokens. Sessions expire after
-30 minutes idle **or** 30 minutes from login. Profile responses are `no-store`;
-customer data is fetched after page load rather than embedded in cacheable HTML.
+30 minutes idle **or** 30 minutes from login. Profile responses are `no-store`.
 Logout clears the server session, and subsequent profile requests return 401.
-The generic dashboard HTML is public; its customer data endpoint is protected.
 This does not grant AEM repository permissions or protect unrelated content.
 
 **Limitations:** HttpSession is node-local and can be lost on restart or routing
@@ -131,11 +123,9 @@ source, browser storage, logs, URLs, or component properties.
 
 Run backend regressions with `mvn -pl core -am test`. Run the customer browser
 spec from `ui.tests/test-module` with
-`npm test -- --spec cypress/e2e/customer-login.cy.js`. Set
-`CYPRESS_CUSTOMER_USERNAME` and `CYPRESS_CUSTOMER_PASSWORD` in your local
-environment to a public DummyJSON test account to enable the happy-path test;
-otherwise it is explicitly skipped. Existing AEM author environment settings
-apply. The spec checks rejection, profile persistence on reload, and logout.
+`npm test -- --spec cypress/e2e/customer-login.cy.js`. Existing AEM author
+environment settings apply. The spec checks the layout and the rejection of
+invalid credentials.
 
 ## Testing
 
