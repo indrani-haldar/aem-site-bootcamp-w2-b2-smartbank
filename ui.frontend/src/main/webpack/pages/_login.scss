@@ -1,0 +1,185 @@
+.aem-AuthorLayer-Preview {
+    .login-container {
+        min-height: 100vh;
+    }
+}
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-4);
+    box-sizing: border-box;
+    background: var(--color-page);
+
+    // Main container
+    >.cmp-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 420px;
+        gap: var(--space-4);
+        padding: var(--space-6, 2rem);
+        box-sizing: border-box;
+        background: var(--color-surface, #fff);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-control, 12px);
+        box-shadow: var(--shadow-card);
+    }
+
+    .cmp-container .cmp-container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    // Nested responsive grid
+    .container.responsivegrid {
+        width: 100%;
+        min-width: 0;
+    }
+
+    // Text components
+    .text p {
+        color: var(--color-ink);
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    // Welcome title
+    .text:first-child p {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    // Form fields
+    .cmp-form-text {
+        width: 100%;
+        margin: 0;
+    }
+
+    .cmp-form-text__label {
+        display: block;
+        margin-bottom: var(--space-1);
+        color: var(--color-ink);
+        font-weight: 600;
+    }
+
+    .cmp-form-text__text {
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: var(--space-2) var(--space-3);
+        box-sizing: border-box;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-control, 12px);
+        background: var(--color-page);
+        color: var(--color-ink);
+
+        &::placeholder {
+            color: #64748b;
+        }
+
+        &:focus-visible {
+            border-color: var(--color-link);
+            outline: 3px solid var(--color-link);
+            outline-offset: 2px;
+        }
+
+        &.is-invalid {
+            border-color: #b00020;
+        }
+    }
+
+    // Form validation
+    .sb-auth__field-error {
+        display: block;
+        margin-top: var(--space-1);
+        color: #b00020;
+        font-size: 0.875rem;
+    }
+
+    // Actual AEM button class
+    .cmp-form-button {
+        display: block;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: var(--space-2) var(--space-3);
+        box-sizing: border-box;
+        border: 0;
+        border-radius: var(--radius-control, 12px);
+        background: #2a2a2a;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:hover {
+            background: #111;
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--color-link);
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+    }
+
+    .sb-auth__message {
+        color: var(--color-ink);
+        margin: 0;
+        padding-top: 0.375rem;
+    }
+}
+
+// Tablet
+@media (width <=1023px) {
+    .login-container {
+        padding: var(--space-3);
+
+        >.cmp-container {
+            max-width: 420px;
+            padding: var(--space-4);
+            gap: var(--space-3);
+        }
+    }
+}
+
+// Mobile
+@media (width <=767px) {
+    .login-container {
+        min-height: 100vh;
+        height: auto;
+        padding: var(--space-2);
+
+        >.cmp-container {
+            max-width: 100%;
+            padding: var(--space-3);
+            gap: var(--space-2);
+        }
+
+        .text:first-child p {
+            font-size: 1.5rem;
+        }
+
+        .cmp-form-text__text,
+        .cmp-form-button {
+            min-height: 3rem;
+        }
+    }
+}

@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory;
 
 @Component(service = Servlet.class)
 @SlingServletResourceTypes(
-        resourceTypes = {"smartbank/components/login"},
+        resourceTypes = {"cq:Page"},
         selectors = "auth", extensions = "json", methods = {"GET", "POST"})
 public class AuthenticationServlet extends SlingAllMethodsServlet {
     private static final long serialVersionUID = 1L;

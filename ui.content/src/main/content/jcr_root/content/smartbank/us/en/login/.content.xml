@@ -11,15 +11,26 @@
         <root jcr:primaryType="nt:unstructured"
               sling:resourceType="smartbank/components/container"
               layout="responsiveGrid">
-            <container jcr:primaryType="nt:unstructured"
-                       sling:resourceType="smartbank/components/container">
-                <container jcr:primaryType="nt:unstructured"
-                           sling:resourceType="smartbank/components/container"
-                           layout="responsiveGrid">
-                    <login jcr:primaryType="nt:unstructured"
-                           sling:resourceType="smartbank/components/login"/>
-                </container>
-            </container>
+            <loginContainer jcr:primaryType="nt:unstructured"
+                            sling:resourceType="smartbank/components/container"
+                            cq:styleClasses="login-container">
+                <username jcr:primaryType="nt:unstructured"
+                          sling:resourceType="smartbank/components/form/text"
+                          name="username"
+                          label="Username"
+                          placeholder="Username"/>
+                <password jcr:primaryType="nt:unstructured"
+                          sling:resourceType="smartbank/components/form/text"
+                          name="password"
+                          type="password"
+                          label="Password"
+                          placeholder="Password"/>
+                <submit jcr:primaryType="nt:unstructured"
+                        sling:resourceType="smartbank/components/form/button"
+                        name="Submit"
+                        value="home"
+                        text="Submit"/>
+            </loginContainer>
         </root>
     </jcr:content>
 </jcr:root>

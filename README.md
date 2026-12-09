@@ -82,14 +82,14 @@ when migrating the earlier demo pages. Do not change the general-purpose
 page-content template: other authored pages may depend on it. Allow this
 component in the template policy if adding it through the editor.
 
-The component-local clientlib supplies scoped CSS and JavaScript; no frontend
-rebuild is needed.
+The login-form script is bundled into the site clientlib from
+`ui.frontend`; rebuild the frontend after changing it.
 
-The servlet is registered for `smartbank/components/login`, with selector `auth`
+The servlet is registered for `cq:Page`, with selector `auth`
 and extension `json`. For example:
 
 ```text
-/content/smartbank/us/en/login/jcr:content/root/container/container/login.auth.json
+/content/smartbank/us/en/login.auth.json
 ```
 
 | Method | Input | Result |
@@ -121,11 +121,7 @@ enabled by this change: do not expose/cache these JSON endpoints in production
 without explicit filtering and cache-bypass rules. Do not put credentials in
 source, browser storage, logs, URLs, or component properties.
 
-Run backend regressions with `mvn -pl core -am test`. Run the customer browser
-spec from `ui.tests/test-module` with
-`npm test -- --spec cypress/e2e/customer-login.cy.js`. Existing AEM author
-environment settings apply. The spec checks the layout and the rejection of
-invalid credentials.
+Run backend regressions with `mvn -pl core -am test`.
 
 ## Testing
 
