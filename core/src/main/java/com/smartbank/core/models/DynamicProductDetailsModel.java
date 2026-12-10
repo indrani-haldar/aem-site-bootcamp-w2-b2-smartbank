@@ -40,7 +40,24 @@ public class DynamicProductDetailsModel {
     private String ctaLabel = "Apply Now";
     private String ctaLink = DEFAULT_CTA_LINK;
     private List<String> benefits = Collections.emptyList();
+    private List<Tab> tabs = Collections.emptyList();
     private boolean valid;
+
+    public static final class Tab {
+        private final String id;
+        private final String title;
+        private final String content;
+
+        Tab(String id, String title, String content) {
+            this.id = id;
+            this.title = title;
+            this.content = content;
+        }
+
+        public String getId() { return id; }
+        public String getTitle() { return title; }
+        public String getContent() { return content; }
+    }
 
     @PostConstruct
     protected void init() {
@@ -62,6 +79,7 @@ public class DynamicProductDetailsModel {
                 plan = planOf(fragment);
                 description = value(fragment, "description");
                 benefits = benefits(fragment);
+                tabs = tabs(fragment);
                 String imagePath = value(fragment, "productImage");
                 image = SmartBankModel.image(imagePath.isEmpty() ? value(fragment, "image") : imagePath);
                 String label = value(fragment, "ctaLabel");
@@ -111,7 +129,27 @@ public class DynamicProductDetailsModel {
         return Collections.unmodifiableList(result);
     }
 
+    private static List<Tab> tabs(ContentFragment fragment) {
+        String[][] definitions = {
+                {"Overview", "productOverview", "overview"},
+                {"Benefits", "productBenefits", "detailedBenefits"},
+                {"Eligibility", "productEligibility", "eligibility"},
+                {"Fees", "productFees", "fees"}};
+        List<Tab> result = new ArrayList<>();
+        for (String[] definition : definitions) {
+            for (int i = 1; i < definition.length; i++) {
+                String content = value(fragment, definition[i]);
+                if (!content.isEmpty()) {
+                    result.add(new Tab(definition[0].toLowerCase(Locale.ROOT), definition[0], content));
+                    break;
+                }
+            }
+        }
+        return Collections.unmodifiableList(result);
+    }
+
     public boolean isValid() { return valid; }
+    public List<Tab> getTabs() { return tabs; }
     public String getPlan() { return plan; }
     public String getDescription() { return description; }
     public List<String> getBenefits() { return benefits; }

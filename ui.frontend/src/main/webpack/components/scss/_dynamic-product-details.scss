@@ -72,7 +72,68 @@
     }
 }
 
+.cmp-dynamic-tabs {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto var(--space-6);
+    padding: 0 var(--space-6);
+
+    .cmp-tabs__tablist {
+        gap: var(--space-1);
+        padding: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .cmp-tabs__tab {
+        padding: var(--space-2) var(--space-4);
+        border: 1px solid var(--color-border);
+        border-bottom: 0;
+        border-radius: var(--radius-control) var(--radius-control) 0 0;
+        background: var(--color-page);
+        color: var(--color-muted);
+        font-weight: 400;
+        @include type.body2;
+    }
+
+    .cmp-tabs__tab--active {
+        margin-bottom: -1px;
+        background: var(--color-surface);
+        color: var(--color-ink);
+    }
+
+    .cmp-tabs__tabpanel {
+        padding: var(--space-6);
+        border: 0;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+        background: var(--color-surface);
+        color: var(--color-ink);
+        @include type.body1;
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 0 var(--space-3);
+            @include type.body1;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 0 0 var(--space-2);
+        }
+
+        ul {
+            margin: 0;
+            padding-left: var(--space-5);
+            list-style: none;
+            line-height: 1.6;
+        }
+    }
+}
+
 @media (min-width: ($breakpoint-mobile + 1px)) and (max-width: $breakpoint-tablet) {
+    .cmp-dynamic-tabs {
+        padding: 0 var(--space-4);
+    }
+
     .cmp-dynamic-product {
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
         gap: var(--space-4);
@@ -86,6 +147,14 @@
 }
 
 @media (max-width: $breakpoint-mobile) {
+    .cmp-dynamic-tabs {
+        padding: 0 var(--space-3);
+
+        .cmp-tabs__tab {
+            padding: var(--space-2) var(--space-3);
+        }
+    }
+
     .cmp-dynamic-product {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-3);
