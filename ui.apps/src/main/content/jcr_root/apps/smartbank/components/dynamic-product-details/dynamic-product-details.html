@@ -1,0 +1,20 @@
+<sly data-sly-use.model="com.smartbank.core.models.DynamicProductDetailsModel"/>
+<section class="cmp-dynamic-product" data-sly-test="${model.valid}">
+    <div class="cmp-dynamic-product__media" data-sly-test="${model.image}">
+        <img src="${model.image @ context='uri'}" alt="${model.plan}"/>
+    </div>
+    <div class="cmp-dynamic-product__content">
+        <h1 class="cmp-dynamic-product__title">${model.plan}</h1>
+        <p class="cmp-dynamic-product__description" data-sly-test="${model.description}">${model.description}</p>
+        <ul class="cmp-dynamic-product__benefits" data-sly-test="${model.benefits}"
+            data-sly-list.benefit="${model.benefits}">
+            <li>${benefit}</li>
+        </ul>
+        <a class="cmp-dynamic-product__cta" href="${model.ctaLink @ context='uri'}">${model.ctaLabel}</a>
+    </div>
+</section>
+<section class="cmp-dynamic-product cmp-dynamic-product--empty" data-sly-test="${!model.valid}">
+    <p data-sly-test="${wcmmode.edit}">Open this page with ?product=credit-card, personal-loan, home-loan or savings-account.</p>
+    <p data-sly-test="${!wcmmode.edit}">Sorry, we could not find that product.
+        <a href="/content/smartbank/us/en/products.html">View all products</a></p>
+</section>
