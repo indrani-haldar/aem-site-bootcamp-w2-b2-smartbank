@@ -64,7 +64,10 @@ public final class BankingProduct {
     public List<String> getBenefits() { return values("benefits"); }
     public String getBenefitsText() { return String.join(" \u00b7 ", getBenefits()); }
     public String getEligibility() { return value("eligibility"); }
-    public String getImage() { return SmartBankModel.image(value("image")); }
+    public String getImage() {
+        String path = value("productImage");
+        return SmartBankModel.image(path.isEmpty() ? value("image") : path);
+    }
     public String getImageAlt() { return value("imageAlt"); }
     public String getCtaLabel() { return value("ctaLabel").isEmpty() ? "Enquire now" : value("ctaLabel"); }
     public String getCtaLink() {

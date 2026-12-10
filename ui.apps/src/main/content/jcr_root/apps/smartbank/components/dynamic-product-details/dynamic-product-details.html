@@ -1,7 +1,7 @@
 <sly data-sly-use.model="com.smartbank.core.models.DynamicProductDetailsModel"/>
 <section class="cmp-dynamic-product" data-sly-test="${model.valid}">
     <div class="cmp-dynamic-product__media" data-sly-test="${model.image}">
-        <img src="${model.image @ context='uri'}" alt="${model.plan}"/>
+        <img src="${model.image @ context='uri'}" alt="${model.plan}" loading="lazy"/>
     </div>
     <div class="cmp-dynamic-product__content">
         <h1 class="cmp-dynamic-product__title">${model.plan}</h1>

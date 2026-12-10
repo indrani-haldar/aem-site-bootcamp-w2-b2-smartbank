@@ -62,7 +62,8 @@ public class DynamicProductDetailsModel {
                 plan = planOf(fragment);
                 description = value(fragment, "description");
                 benefits = benefits(fragment);
-                image = SmartBankModel.image(value(fragment, "image"));
+                String imagePath = value(fragment, "productImage");
+                image = SmartBankModel.image(imagePath.isEmpty() ? value(fragment, "image") : imagePath);
                 String label = value(fragment, "ctaLabel");
                 ctaLabel = label.isEmpty() ? ctaLabel : label;
                 String link = SmartBankModel.link(value(fragment, "ctaLink"));

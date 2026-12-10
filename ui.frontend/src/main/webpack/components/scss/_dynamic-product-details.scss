@@ -19,6 +19,7 @@
     &__media img {
         display: block;
         width: 100%;
+        aspect-ratio: 3 / 2;
         border-radius: var(--radius-control);
         object-fit: cover;
     }
@@ -71,11 +72,29 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (min-width: ($breakpoint-mobile + 1px)) and (max-width: $breakpoint-tablet) {
+    .cmp-dynamic-product {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: var(--space-4);
+        padding: var(--space-4);
+
+        &__title {
+            @include type.h4;
+            font-weight: 700;
+        }
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
     .cmp-dynamic-product {
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-3);
         padding: var(--space-3);
+
+        &__title {
+            @include type.h4;
+            font-weight: 700;
+        }
 
         &__cta {
             width: 100%;
