@@ -94,6 +94,13 @@ Import-Package: javax.annotation;version=0.0.0,*
       <scope>provided</scope>
 </dependency>
  
+        <!-- Put the complete test runtime before the SDK's API-only Gson classes. -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.2</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>com.adobe.aem</groupId>
             <artifactId>aem-sdk-api</artifactId>

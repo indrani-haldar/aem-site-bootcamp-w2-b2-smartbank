@@ -1,0 +1,33 @@
+<sly data-sly-use.model="com.smartbank.core.models.ProductDetailModel"/>
+<section class="cmp-product-detail" data-sly-test="${model.valid}">
+    <div class="cmp-product-detail__media" data-sly-test="${model.image}">
+        <img src="${model.image @ context='uri'}" alt="${model.plan}" loading="lazy"/>
+    </div>
+    <div class="cmp-product-detail__content">
+        <h1 class="cmp-product-detail__title">${model.plan}</h1>
+        <p class="cmp-product-detail__description" data-sly-test="${model.description}">${model.description}</p>
+        <ul class="cmp-product-detail__benefits" data-sly-test="${model.benefits}"
+            data-sly-list.benefit="${model.benefits}">
+            <li>${benefit}</li>
+        </ul>
+        <a class="cmp-product-detail__cta" href="${model.ctaLink @ context='uri'}">${model.ctaLabel}</a>
+    </div>
+</section>
+<div class="cmp-tabs cmp-product-tabs" data-cmp-is="tabs" data-sly-test="${model.valid && model.tabs}">
+    <ol class="cmp-tabs__tablist" role="tablist" data-cmp-hook-tabs="tablist">
+        <li data-sly-repeat.tab="${model.tabs}"
+            class="cmp-tabs__tab ${tabList.first ? 'cmp-tabs__tab--active' : ''}" role="tab"
+            id="dp-tab-${tab.id}" aria-controls="dp-tabpanel-${tab.id}"
+            aria-selected="${tabList.first ? 'true' : 'false'}" tabindex="${tabList.first ? '0' : '-1'}"
+            data-cmp-hook-tabs="tab">${tab.title}</li>
+    </ol>
+    <div data-sly-repeat.tab="${model.tabs}"
+         class="cmp-tabs__tabpanel ${tabList.first ? 'cmp-tabs__tabpanel--active' : ''}" role="tabpanel"
+         id="dp-tabpanel-${tab.id}" aria-labelledby="dp-tab-${tab.id}" tabindex="0"
+         data-cmp-hook-tabs="tabpanel">${tab.content @ context='html'}</div>
+</div>
+<section class="cmp-product-detail cmp-product-detail--empty" data-sly-test="${!model.valid}">
+    <p data-sly-test="${wcmmode.edit}">Open this page with ?product=credit-card, personal-loan, home-loan or savings-account.</p>
+    <p data-sly-test="${!wcmmode.edit}">Sorry, we could not find that product.
+        <a href="/content/smartbank/us/en/products.html">View all products</a></p>
+</section>

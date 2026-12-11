@@ -46,6 +46,83 @@ Or to deploy only a single content package, run in the sub-module directory (i.e
 
 The build process also generates documentation in the form of README.md files in each module directory for easy reference. Depending on the options you select at build time, the content may be customized to your project.
 
+## Customer login demo (local Quickstart only)
+
+The flow is HTL form -> JavaScript -> resource-type Sling servlet -> OSGi
+`AuthenticationService` -> `https://dummyjson.com/auth/login` -> local
+`HttpSession` -> logged-in state. DummyJSON is a public test service, not a banking
+identity provider. Use only its public dummy accounts, never real credentials.
+The form accepts a **username**, not an email address.
+
+Deploy with the existing local Maven configuration:
+
+```powershell
+mvn -pl core -am install -PautoInstallBundle
+mvn -pl ui.apps,ui.content install -PautoInstallPackage
+```
+
+Open <http://localhost:4502/content/smartbank/us/en/login.html?wcmmode=disabled>.
+On author, sign into AEM first; customer login is separate from AEM author login.
+Sample pages use the dedicated `customer-account` template, with one shared site
+header/footer and no duplicate page-title component. It reuses the homepage's
+authored experience fragments at
+`/content/experience-fragments/smartbank/us/sb_header/master` and
+`/content/experience-fragments/smartbank/us/sb_footer/master`; those authored
+fragments must be present in the target environment. The login page
+reuses the existing Inter typography, neutral surfaces, charcoal buttons and
+CSS design tokens. The layout stacks on mobile with readable inputs and
+44-pixel-minimum controls. The page is hidden from automatic primary
+navigation; use the header's Login action rather than adding authentication
+utility pages to the product navigation.
+Content installation uses merge mode and does not overwrite existing authored
+pages. If those page names already exist, add the Login component to those
+pages' editable containers instead, or explicitly select
+`/conf/smartbank/settings/wcm/templates/customer-account` as their `cq:template`
+when migrating the earlier demo pages. Do not change the general-purpose
+page-content template: other authored pages may depend on it. Allow this
+component in the template policy if adding it through the editor.
+
+The login-form script is bundled into the site clientlib from
+`ui.frontend`; rebuild the frontend after changing it.
+
+The servlet is registered for `cq:Page`, with selector `auth`
+and extension `json`. For example:
+
+```text
+/content/smartbank/us/en/login.auth.json
+```
+
+| Method | Input | Result |
+| --- | --- | --- |
+| POST | Form fields `action=login`, `username`, `password` | `{"success":true,"customer":{"id":1,"name":"Test Customer","email":"customer@example.test"}}` |
+| GET | Session cookie | Same customer result, or HTTP 401 when not logged in |
+| POST | Form field `action=logout` | Invalidates the session; `{"success":true}` |
+
+Failures return `{"success":false,"message":"..."}`: HTTP 400 for invalid input,
+401 for invalid credentials/expired sessions, 403 for missing or cross-origin
+POST Origin, and 502 for provider/network/response failures. The browser sends
+AEM's CSRF token when present and same-origin cookies. Do not disable AEM's
+CSRF or referrer filters. The service sends JSON to DummyJSON with
+`expiresInMins=30`, uses five-second connection/read timeouts, rejects redirects
+and oversized responses, and does not forward upstream cookies to the browser.
+
+Successful login replaces the previous local session. Only verified customer
+ID/name/email are retained, not passwords or API tokens. Sessions expire after
+30 minutes idle **or** 30 minutes from login. Profile responses are `no-store`.
+Logout clears the server session, and subsequent profile requests return 401.
+This does not grant AEM repository permissions or protect unrelated content.
+
+**Limitations:** HttpSession is node-local and can be lost on restart or routing
+to another publish node. This demo is not production-ready or suitable for
+banking. AEM Cloud needs a supported identity provider and shared/token-based
+session design, HTTPS with Secure/HttpOnly/SameSite session-cookie configuration,
+rate limiting and appropriate audit controls. Dispatcher/CDN support is not
+enabled by this change: do not expose/cache these JSON endpoints in production
+without explicit filtering and cache-bypass rules. Do not put credentials in
+source, browser storage, logs, URLs, or component properties.
+
+Run backend regressions with `mvn -pl core -am test`.
+
 ## Testing
 
 There are three levels of testing contained in the project:
