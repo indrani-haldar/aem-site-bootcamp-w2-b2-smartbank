@@ -1,0 +1,171 @@
+@use "./typography-mixins" as type;
+@use "./button-mixins" as button;
+
+.cmp-product-detail {
+    display: grid;
+    width: 100%;
+    max-width: var(--content-width);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-6);
+    margin: 0 auto;
+    padding: var(--space-6);
+
+    &--empty {
+        display: block;
+        color: var(--color-muted);
+    }
+
+    &__media img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        border-radius: var(--radius-control);
+        object-fit: cover;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        min-width: 0;
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--color-ink);
+        @include type.h3;
+        font-weight: 700;
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--color-muted);
+        @include type.body1;
+    }
+
+    &__benefits {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--color-ink);
+        @include type.body2;
+        line-height: 1.7;
+
+        li::before {
+            content: "\2713";
+            margin-right: var(--space-1);
+        }
+    }
+
+    &__cta {
+        @include button.button-base;
+        align-self: flex-start;
+        min-width: 8.5rem;
+        min-height: 2.5rem;
+        text-decoration: none;
+
+        &:hover {
+            border-color: var(--button-contained-hover-background);
+            background: var(--button-contained-hover-background);
+        }
+    }
+}
+
+.cmp-product-tabs {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto var(--space-6);
+    padding: 0 var(--space-6);
+
+    .cmp-tabs__tablist {
+        gap: var(--space-1);
+        padding: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .cmp-tabs__tab {
+        padding: var(--space-2) var(--space-4);
+        border: 1px solid var(--color-border);
+        border-bottom: 0;
+        border-radius: var(--radius-control) var(--radius-control) 0 0;
+        background: var(--color-page);
+        color: var(--color-muted);
+        font-weight: 400;
+        @include type.body2;
+    }
+
+    .cmp-tabs__tab--active {
+        margin-bottom: -1px;
+        background: var(--color-surface);
+        color: var(--color-ink);
+    }
+
+    .cmp-tabs__tabpanel {
+        padding: var(--space-6);
+        border: 0;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+        background: var(--color-surface);
+        color: var(--color-ink);
+        @include type.body1;
+
+        h1, h2, h3, h4, h5, h6 {
+            margin: 0 0 var(--space-3);
+            @include type.body1;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 0 0 var(--space-2);
+        }
+
+        ul {
+            margin: 0;
+            padding-left: var(--space-5);
+            line-height: 1.6;
+        }
+    }
+}
+
+@media (min-width: ($breakpoint-mobile + 1px)) and (max-width: $breakpoint-tablet) {
+    .cmp-product-tabs {
+        padding: 0 var(--space-4);
+    }
+
+    .cmp-product-detail {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: var(--space-4);
+        padding: var(--space-4);
+
+        &__title {
+            @include type.h4;
+            font-weight: 700;
+        }
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .cmp-product-tabs {
+        padding: 0 var(--space-3);
+
+        .cmp-tabs__tab {
+            padding: var(--space-2) var(--space-3);
+        }
+    }
+
+    .cmp-product-detail {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+        padding: var(--space-3);
+
+        &__title {
+            @include type.h4;
+            font-weight: 700;
+        }
+
+        &__cta {
+            width: 100%;
+        }
+    }
+}

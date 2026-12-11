@@ -1,0 +1,333 @@
+@use "../components/scss/button-mixins" as button;
+.aem-AuthorLayer-Edit {
+    .login-container>.cmp-container>.aem-Grid {
+        min-height: unset;
+    }
+}
+
+// Headings are authored as bold paragraphs
+.login-container .text.parbase p {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.login-container .text.parbase:first-child p {
+    font-size: var(--h3-size, 1.75rem);
+    line-height: 1.2;
+
+    b {
+        font-weight: 700;
+    }
+}
+
+.login-container .text.parbase:not(:first-child) p {
+    color: var(--color-muted);
+
+    b {
+        font-weight: bold;
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .login-container .text.parbase:first-child p {
+        font-size: var(--h4-size, 1.5rem);
+    }
+}
+
+// Sign-in screen: the outer .login-container holds one grid with an image column and a form column.
+$auth-grid: ".login-container > .cmp-container > .aem-Grid";
+
+.login-container {
+    background: var(--color-page);
+
+    >.cmp-container {
+        padding: 0;
+    }
+}
+
+#{$auth-grid} {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    width: 100%;
+    min-height: 100vh;
+
+    &::before,
+    &::after {
+        display: none;
+    }
+
+    >.aem-GridColumn {
+        float: none !important;
+        width: auto !important;
+        margin-left: 0 !important;
+        min-width: 0;
+    }
+
+    // Brand image column: the image fills the column without driving its height
+    >.aem-GridColumn:first-child {
+        position: relative;
+        overflow: hidden;
+
+        .aem-Grid,
+        .cmp-container {
+            display: block;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .image {
+            position: absolute;
+            inset: 0;
+            float: none !important;
+            width: 100% !important;
+            margin: 0 !important;
+
+            >div {
+                height: 100%;
+            }
+
+            img {
+                display: block;
+                height: 100%;
+                max-width: none;
+                object-fit: cover;
+                width: 100%;
+                object-position: 25% center;
+            }
+        }
+    }
+
+    // Form column: the grid inside it becomes the card
+    >.aem-GridColumn:not(:first-child) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--space-8) var(--space-6);
+
+        >.cmp-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        >.cmp-container>.aem-Grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+            width: 100%;
+            max-width: 28rem;
+            padding: var(--space-8);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-card);
+            background: var(--color-surface);
+            box-shadow: var(--shadow-card);
+
+            &::before,
+            &::after {
+                display: none;
+            }
+
+            >.aem-GridColumn {
+                float: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+    }
+}
+
+@media (max-width: $breakpoint-tablet) {
+    #{$auth-grid}>.aem-GridColumn:not(:first-child) {
+        padding: var(--space-6) var(--space-4);
+
+        >.cmp-container>.aem-Grid {
+            padding: var(--space-6);
+        }
+    }
+}
+
+// Stacked layout (phones and portrait tablets): the 3:2 artwork becomes a banner above the form
+@mixin auth-stacked {
+    #{$auth-grid} {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        min-height: 0;
+        gap: 2.5rem;
+        padding: 1rem;
+
+
+        >.aem-GridColumn:first-child {
+            width: 100% !important;
+            aspect-ratio: 3 / 2;
+            max-height: 22rem;
+
+            .aem-Grid,
+            .cmp-container {
+                display: block;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .image {
+                position: absolute;
+                inset: 0;
+                float: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+
+                >div {
+                    height: 100%;
+                }
+
+                img {
+                    display: block;
+                    height: 100%;
+                    max-width: none;
+                    object-fit: contain;
+                    width: 100%;
+                    margin: 0 1rem;
+                }
+            }
+        }
+
+        >.aem-GridColumn:not(:first-child) {
+            align-items: flex-start;
+            padding: 0 var(--space-4) var(--space-6);
+
+            >.cmp-container>.aem-Grid {
+                max-width: 32rem;
+                margin-top: calc(var(--space-6) * -1);
+                padding: var(--space-4);
+            }
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    @include auth-stacked;
+}
+
+@media (max-width: $breakpoint-mobile) {
+    @include auth-stacked;
+}
+
+// Form
+.login-container {
+    .cmp-form-text {
+        width: 100%;
+        margin: 0;
+    }
+
+    .sb-auth__label {
+        display: block;
+        margin-bottom: var(--space-2);
+        color: var(--color-ink);
+        font-size: 0.875rem;
+        font-weight: 700;
+    }
+
+    .sb-auth__control {
+        position: relative;
+    }
+
+    .cmp-form-text__text {
+        display: block;
+        width: 100%;
+        min-height: 3rem;
+        padding: 0.75rem var(--space-4);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-control);
+        background: var(--color-surface);
+        color: var(--color-ink);
+        font-size: 1rem;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+
+        &::placeholder {
+            color: var(--color-muted);
+            opacity: 0.8;
+        }
+
+        &:hover {
+            border-color: var(--color-muted);
+        }
+
+        &:focus {
+            border-color: var(--color-link);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+        }
+
+        &.is-invalid {
+            border-color: #b42318;
+            box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.12);
+        }
+    }
+
+    input[name="password"] {
+        padding-right: 3.5rem;
+    }
+
+    .sb-auth__toggle {
+        position: absolute;
+        top: 50%;
+        right: var(--space-2);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-control);
+        background: transparent;
+        color: var(--color-link);
+        cursor: pointer;
+        transform: translateY(-50%);
+
+        svg {
+            stroke: #000;
+        }
+    }
+
+    .sb-auth__field-error {
+        display: block;
+        margin-top: var(--space-1);
+        color: #b42318;
+        font-size: 0.875rem;
+    }
+
+    .button,
+    .cmp-form-button {
+        width: 100%;
+        margin-top: 0.9375rem;
+    }
+
+    .cmp-form-button {
+        @include button.button-base;
+        min-height: 3rem;
+        font-size: 1rem;
+
+        &:disabled {
+            cursor: progress;
+            opacity: 0.7;
+        }
+    }
+
+    .sb-auth__message {
+        margin: var(--space-3) 0 0;
+        color: #b42318;
+        font-size: 0.875rem;
+
+        &:empty {
+            display: none;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+}

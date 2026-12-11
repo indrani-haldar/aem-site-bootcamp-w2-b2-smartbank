@@ -43,7 +43,12 @@
                         </goals>
                         <configuration>
                             <bnd><![CDATA[
-Import-Package: javax.annotation;version=0.0.0,*
+Import-Package: \
+    javax.annotation;version=0.0.0,\
+    com.adobe.cq.dam.cfm;version="[1.4,2)",\
+    com.day.cq.wcm.api;version="[1.32,6)",\
+    com.google.gson;version="[2.9,3)",\
+    *
                                 ]]></bnd>
                         </configuration>
                     </execution>
@@ -84,6 +89,21 @@ Import-Package: javax.annotation;version=0.0.0,*
         <dependency>
             <groupId>uk.org.lidalia</groupId>
             <artifactId>slf4j-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>1.7.36</version>
+      <scope>provided</scope>
+</dependency>
+ 
+        <!-- Put the complete test runtime before the SDK's API-only Gson classes. -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.2</version>
             <scope>test</scope>
         </dependency>
         <dependency>
