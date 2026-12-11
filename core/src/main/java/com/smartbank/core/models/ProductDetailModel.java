@@ -24,8 +24,8 @@ import com.adobe.cq.dam.cfm.ContentFragment;
  * The fragment is selected with ?product=&lt;slug&gt; (or a /&lt;slug&gt; suffix); the slug is the in lower case with dashes, e.g. "Personal Loan" -> personal-loan.
  */
 @Model(adaptables = SlingHttpServletRequest.class, defaultInjectionStrategy = DefaultInjectionStrategy.OPTIONAL)
-public class DynamicProductDetailsModel {
-    private static final Logger LOG = LoggerFactory.getLogger(DynamicProductDetailsModel.class);
+public class ProductDetailModel {
+    private static final Logger LOG = LoggerFactory.getLogger(ProductDetailModel.class);
     private static final String CF_ROOT = "/content/dam/smartbank/cf";
     private static final String DEFAULT_CTA_LINK = "/content/smartbank/us/en/contact.html";
 

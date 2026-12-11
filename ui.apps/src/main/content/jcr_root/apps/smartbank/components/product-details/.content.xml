@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0"
     jcr:primaryType="cq:Component"
-    jcr:title="Dynamic Product Details"
+    jcr:title="Product Details"
     jcr:description="Shows the product selected by ?product= from the product content fragments"
     componentGroup="SmartBank - Content"/>
