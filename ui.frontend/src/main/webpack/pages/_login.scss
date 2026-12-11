@@ -1,6 +1,6 @@
-.aem-AuthorLayer-Preview {
+.aem-AuthorLayer-Edit {
     .login-container {
-        min-height: 100vh;
+        min-height: unset;
     }
 }
 
@@ -14,6 +14,8 @@
     padding: var(--space-4);
     box-sizing: border-box;
     background: var(--color-page);
+    min-height: 100vh;
+
 
     // Main container
     >.cmp-container {
