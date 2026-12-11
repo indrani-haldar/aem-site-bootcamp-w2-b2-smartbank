@@ -1,4 +1,9 @@
 @use "../components/scss/button-mixins" as button;
+.aem-AuthorLayer-Edit {
+    .login-container>.cmp-container>.aem-Grid {
+        min-height: unset;
+    }
+}
 
 // Headings are authored as bold paragraphs
 .login-container .text.parbase p {

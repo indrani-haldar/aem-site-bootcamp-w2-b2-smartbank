@@ -109,6 +109,21 @@
         // The page is the login page, so its .auth.json endpoint is the page path without the extension.
         var endpoint = window.location.pathname.replace(/\.html$/, "") + ".auth.json";
 
+        function showSuccessToast(text) {
+            var toast = document.createElement("div");
+            toast.className = "sb-toast sb-toast--success";
+            toast.setAttribute("role", "status");
+            toast.setAttribute("aria-live", "polite");
+            toast.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                + 'stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                + '<path d="M20 6 9 17l-5-5"/></svg><span></span>';
+            toast.lastChild.textContent = text;
+            document.body.appendChild(toast);
+            requestAnimationFrame(function () {
+                toast.classList.add("is-visible");
+            });
+        }
+
         function setFieldError(input, text) {
             var wrapper = input.closest(".cmp-form-text") || input.parentElement;
             var error = wrapper.querySelector(".sb-auth__field-error");
@@ -163,6 +178,7 @@
             }
 
             var previousLabel = submitButton.textContent;
+            var succeeded = false;
             submitButton.disabled = true;
             submitButton.textContent = "Loading...";
             try {
@@ -171,7 +187,11 @@
                 if (target !== "/" && !/\.[a-z]+$/i.test(target)) {
                     target += ".html";
                 }
-                window.location.assign(new URL(target, window.location.href).href);
+                succeeded = true;
+                showSuccessToast("Login successful");
+                setTimeout(function () {
+                    window.location.assign(new URL(target, window.location.href).href);
+                }, 1200);
             } catch (error) {
                 message.textContent = error instanceof TypeError
                     ? "Unable to reach the server. Check your connection and try again." : error.message;
@@ -179,7 +199,7 @@
             } finally {
                 passwordInput.value = "";
                 submitButton.textContent = previousLabel;
-                submitButton.disabled = false;
+                submitButton.disabled = succeeded;
             }
         });
     }
