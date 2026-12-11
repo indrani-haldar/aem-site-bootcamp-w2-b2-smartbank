@@ -88,10 +88,9 @@ $auth-grid: ".login-container > .cmp-container > .aem-Grid";
                 display: block;
                 height: 100%;
                 max-width: none;
-                -o-object-fit: cover;
-                object-fit: contain;
+                object-fit: cover;
                 width: 100%;
-                margin: 0 1rem;
+                object-position: 25% center;
             }
         }
     }
@@ -154,10 +153,40 @@ $auth-grid: ".login-container > .cmp-container > .aem-Grid";
         gap: 2.5rem;
         padding: 1rem;
 
+
         >.aem-GridColumn:first-child {
             width: 100% !important;
             aspect-ratio: 3 / 2;
             max-height: 22rem;
+
+            .aem-Grid,
+            .cmp-container {
+                display: block;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .image {
+                position: absolute;
+                inset: 0;
+                float: none !important;
+                width: 100% !important;
+                margin: 0 !important;
+
+                >div {
+                    height: 100%;
+                }
+
+                img {
+                    display: block;
+                    height: 100%;
+                    max-width: none;
+                    object-fit: contain;
+                    width: 100%;
+                    margin: 0 1rem;
+                }
+            }
         }
 
         >.aem-GridColumn:not(:first-child) {
@@ -173,7 +202,7 @@ $auth-grid: ".login-container > .cmp-container > .aem-Grid";
     }
 }
 
-@media (max-width: $breakpoint-tablet) and (orientation: portrait) {
+@media (max-width: 1023px) {
     @include auth-stacked;
 }
 
@@ -253,6 +282,7 @@ $auth-grid: ".login-container > .cmp-container > .aem-Grid";
         color: var(--color-link);
         cursor: pointer;
         transform: translateY(-50%);
+
         svg {
             stroke: #000;
         }
