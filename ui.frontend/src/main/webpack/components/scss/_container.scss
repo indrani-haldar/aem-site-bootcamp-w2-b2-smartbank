@@ -6,6 +6,11 @@
     min-width: 0;
 }
 
+/* Collapse empty nested containers on preview/publish; keep them droppable in edit mode */
+html:not(.aem-AuthorLayer-Edit) .aem-GridColumn.container:not(:has(.aem-GridColumn)) {
+    display: none;
+}
+
 .product-grid > .cmp-container > .aem-Grid,
 .feature-grid > .cmp-container > .aem-Grid {
     display: grid;
